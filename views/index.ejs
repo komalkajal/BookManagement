@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Books</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Our books Collection</h1>
+    <% for (book of books){%>
+        <div class="book">
+            <h3 class="title">Title: <%=book.title%></h3><br>
+            <h4 class="author">Author: <%=book.author%></h4><br><br>
+             <a href="http://localhost:3000/books/<%= book.id %>/edit">edit</a>
+            <form action="/books/<%=book.id%>?_method=DELETE" method="post"><button>Delete Book</button></form>
+        </div>
+
+  <%  }%>
+    <a href="http://localhost:3000/books/new">Add new Book to your collection</a>
+</body>
+</html>
